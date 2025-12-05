@@ -1,0 +1,18 @@
+services:
+  spotify-monitor:
+    build: .
+    container_name: spotify_single_monitor
+    restart: unless-stopped
+    ports:
+      - "8081:8080"
+    environment:
+      SPOTIFY_CLIENT_ID: ${SPOTIFY_CLIENT_ID}
+      SPOTIFY_CLIENT_SECRET: ${SPOTIFY_CLIENT_SECRET}
+      REDIRECT_URI: ${REDIRECT_URI:-http://localhost:8080/callback}
+      SCOPES: ${SCOPES:-user-read-currently-playing user-read-playback-state}
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY:-dev_secret_change_me}
+      DB_PATH: /data/spotify_plays.db
+      CREDS_PATH: /data/creds.json
+      POLL_INTERVAL_SEC: ${POLL_INTERVAL_SEC:-10}
+    volumes:
+      - ./data:/data
